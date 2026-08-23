@@ -5,6 +5,8 @@ const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const testRoutes = require("./routes/testRoutes");
+const prisonerRoutes = require("./routes/prisonerRoutes");
+const legalAidRoutes = require("./routes/legalAidRoutes");
 
 dotenv.config();
 
@@ -16,6 +18,8 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/test", testRoutes);
+app.use("/api/prisoners", prisonerRoutes);
+app.use("/api/legal-aid", legalAidRoutes);
 
 app.get("/", (req, res) => {
   res.send("🚀 Undertrial Justice API Running...");
